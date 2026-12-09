@@ -14,3 +14,15 @@
 ## 按版本维护流程
 
 项目将记录大麦 App 的构建版本（`versionCode`）和对应的自动化流程版本（`flow_version`）。按钮文案或控件位置变化时，更新对应页面的识别规则；购票步骤变化时，更新流程版本。每个适配版本使用脱敏页面样本验证，便于在大麦升级后复查关键步骤。
+
+## 本地开发
+
+项目使用 Python 3.12 和 uv 管理开发环境。安装 uv 后，在仓库根目录执行：
+
+```bash
+uv sync --locked
+uv run ticket-purchase --help
+uv run pytest
+```
+
+`pyproject.toml` 声明运行依赖和开发依赖，`uv.lock` 锁定具体版本。使用 `uv add <包名>` 添加运行依赖，使用 `uv add --dev <包名>` 添加开发工具，并将更新后的锁文件一同纳入版本管理。
